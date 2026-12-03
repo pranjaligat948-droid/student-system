@@ -18,6 +18,7 @@ function StudentCard(props) {
 
         <button onClick={() => props.onView(props.id)}>View Details</button>
         <button onClick={() => props.onEdit(props.id)}>Edit student</button>
+        <button onClick={() => props.onDelete(props.id)}>Delete student</button>
 
         </div>
 

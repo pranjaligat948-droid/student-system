@@ -1,11 +1,10 @@
 import Header from "./components/Header";
 import Footer from "./components/footer";
 import StudentCard from "./components/StudentCard";
-import student from "./Data/student";
-import{useState}from"react";
-
 import './App.css';
 import students from "./Data/student";
+import{useState}from "react";
+
 
 function App() 
 {
@@ -16,9 +15,9 @@ const[selectedStudent,setSelectedStudent]= useState(null);
 const[search, setSearch] = useState(""); 
 const[showform, setShowForm] = useState(false);
 
-const[studentList, setStudentList] = useState(student);
+const[studentList, setStudentList] = useState(students);
 const[editStudent, setEditStudent] = useState(null);
-
+// const[deleteStudent, setDeleteStudent] = useState(null);
 
 
 const[name, setName] = useState("");
@@ -40,7 +39,7 @@ const filteredStudent = studentList.filter((student) => {
 const handleView = (id) => {
 
 console.log("Clicked Student Id:",id);
-console.log("All Students",student)
+console.log("All Students",students);
 
 
 //   const student= student.find((item) => item.id ===id);
@@ -51,7 +50,7 @@ console.log("All Students",student)
 
   const Student = student.find((item) => item.id === id);
 
-   console.log("Selected student:",student)
+  //  console.log("Selected student:",student)
   setSelectedStudent(Student);
 };
 
@@ -61,16 +60,24 @@ const handleEdit = (id) => {
   // setShowForm(true);
 }
 
-const handleUpdateStudent = () => {
-  const updatedStudents= studentList.map((student) => {
-    if(student.id === editStudent.id){
-      return editStudent;
-    }
-    return student;
-  });
-  setStudentList(updatedStudents);
-  setEditStudent(null);
-  alert("Student updated successfully");
+  const handleUpdateStudent = () => {
+    const updatedStudents= studentList.map((student) => {
+      if(student.id === editStudent.id){
+        return editStudent;
+      }
+      return student;
+    });
+    setStudentList(updatedStudents);
+    setEditStudent(null);
+    alert("Student updated successfully");
+  };
+
+
+const handleDeleteStudent = (id) => {
+  setStudentList((list) =>
+    list.filter((student) => student.id !== id)
+  );
+  alert("Student deleted successfully");
 };
 
 const handleClose = () => {
@@ -78,39 +85,50 @@ const handleClose = () => {
 
 };
 
-const handleAddStudent = () => {
+// const handleAddStudent = () => {
+//   const newStudent = {
+//     id: Date.now(),
+//     name: name,
+//     age: age,
+//     email: email,
+//     course: course,
+//     city: city,
+//     mobile: mobile,
+//     // image:"/image/default.jpg"
+//     image: image ? URL.createObjectURL(image) : "/image/default.jpg"
+  
+//   };
+
+
+  const handleAddStudent = () => {
   const newStudent = {
     id: Date.now(),
-    name: name,
-    age: age,
-    email: email,
-    course: course,
-    city: city,
-    mobile: mobile,
-    // image:"/image/default.jpg"
-    image: image ? URL.createObjectURL(image) : "/image/default.jpg"
-
+    name:name,
+    age:age,
+    email:email,
+    course:course,
+    city:city,
+    mobile:mobile,
+    image: image ? URL.createObjectURL(image) : "/image/default.jpg",
   };
 
   setStudentList([...studentList, newStudent]);
   setName("");
   setAge("");
-  setEmail('');
+  setEmail("");
   setCourse("");
   setCity("");
   setMobile("");
   setImage("");
-
-
   setShowForm(false);
-}
-  return (
+};
+
+return (
     <div>
       <Header/>
       {/* <h1>Student Management </h1> */}
-
-
-      <br></br>
+   
+    <br></br>
       <p>👨‍🎓welcome to our Student Management System👨‍🎓</p>
       <br></br>
 
@@ -121,11 +139,8 @@ const handleAddStudent = () => {
       setShowForm(true)}}>
       Add New Student</button>  
 
-      
       <br></br>
       <br></br>
-
-   
 
      {showform && (
       <div className="student-form">
@@ -158,6 +173,7 @@ const handleAddStudent = () => {
     {editStudent&&(
       <div className="student-form">
         <h2>Edit Student Details</h2>
+
         <input type="text"
          placeholder="Enter student Name" 
          value={editStudent.name} 
@@ -228,8 +244,12 @@ const handleAddStudent = () => {
               </button>
 
 
+
       </div>
-    )}
+    )
+  }
+
+
      
    < br></br>
       <input type="text"
@@ -241,9 +261,7 @@ const handleAddStudent = () => {
 
       <div className="Student-container">
     
-        {filteredStudent.map((student) => 
-
-        
+        {filteredStudent.map((student) => (
 
           <StudentCard
             key={student.id}
@@ -259,9 +277,11 @@ const handleAddStudent = () => {
             
             onView={handleView}
             onEdit={handleEdit}
-          />
-        
-        )}
+            onDelete={handleDeleteStudent}
+            /> 
+        ))}
+
+          
         </div>
 
         {filteredStudent.length === 0 && (
@@ -296,6 +316,5 @@ const handleAddStudent = () => {
     </div>
   );
 }
-      
 export default App;
 
