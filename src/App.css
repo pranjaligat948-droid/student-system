@@ -1,6 +1,6 @@
 .navbar{
 
-  color: rgb(42, 17, 60);
+color: rgb(42, 17, 60);
   display: flex;
   justify-content:center;
   gap: 20px;
@@ -49,6 +49,7 @@ h5{
   font-size: 14px;
   margin-left: 10px;
 }
+
 
 
 
@@ -139,3 +140,25 @@ input:focus{
   font-size: 30px;
   margin-left: 10px;
 }
+
+
+
+@media (max-width: 600px) {
+  .student-card {
+    width: calc(100% - 24px);
+    max-width: 500px;
+    padding: 16px;
+  }
+
+  .student-card button {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+  }
+
+  .student-card p {
+    overflow-wrap: anywhere;
+  }
+}
+
+
